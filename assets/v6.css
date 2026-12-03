@@ -1,0 +1,144 @@
+/* My London Skin Clinic — v6 additions
+   facts bar · page transitions · mobile booking bar · team · scroll statement · V.I.P. card · Doctify · booking form · language switch */
+:root{--bg:#F8F5EF;--sand:#EEE8DF;--taupe:#B8A997;--line:#DDD4C6;--ink:#262521;--muted:#716A61;--gold:#B08A3E;--gold-d:#8C6B2C;--gold-xl:#EFE3C8;--ease:cubic-bezier(.22,1,.36,1)}
+
+/* ---------- page transitions (cross-document view transitions, JS fade fallback) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:v6-out .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:v6-in .6s var(--ease) both}
+@keyframes v6-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes v6-in{from{opacity:0;transform:translateY(10px)}}
+html.v6-fade body{transition:opacity .3s ease}
+html.v6-leave body{opacity:0}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}html.v6-fade body{transition:none}}
+
+/* ---------- language switch */
+.lang{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border:1px solid currentColor;border-radius:2px;font-size:15px;line-height:1;text-decoration:none;opacity:.8;transition:opacity .3s,background .3s,color .3s}
+.lang:hover{opacity:1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lang[lang=ar]{font-family:'Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif}
+@media (max-width:820px){.hdr-r .lang{display:none}}
+
+/* ---------- treatment facts bar */
+.facts{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:0;border-left:1px solid var(--line)}
+.fbar>div{padding:26px clamp(18px,2vw,30px) 24px;border-right:1px solid var(--line)}
+.fbar dt{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.fbar dd{margin:10px 0 0;font-family:var(--serif);font-size:clamp(22px,2vw,30px);letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
+.fbar dd small{display:block;margin-top:6px;font-family:var(--sans);font-size:12.5px;letter-spacing:-.005em;color:var(--muted);line-height:1.4}
+.fnote{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:14px 0 16px;font-size:12px;color:var(--muted)}
+.fnote a{color:var(--ink)}
+@media (max-width:540px){.fbar{grid-template-columns:1fr 1fr}.fbar>div{padding:20px 16px;border-bottom:1px solid var(--line)}}
+
+/* ---------- mobile booking bar */
+.mbar{display:none}
+@media (max-width:820px){
+  .mbar{display:grid;grid-template-columns:1fr 52px;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:95;padding:7px;background:rgba(248,245,239,.9);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--line);border-radius:2px;box-shadow:0 18px 40px -18px rgba(38,37,33,.45);transform:translateY(140%);transition:transform .7s var(--ease)}
+  .mbar.show{transform:none}
+  body.menu-open .mbar{transform:translateY(140%)}
+  .mbar a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:2px;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.02em}
+  .mbar .mb-book{background:var(--ink);color:var(--bg);gap:10px}
+  .mbar .mb-wa{border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .wa{display:none!important}
+  body{padding-bottom:84px}
+}
+
+/* ---------- home: scroll-fill statement */
+.fillst{padding:clamp(110px,14vw,220px) 0;background:var(--bg)}
+.fillst p{max-width:1120px;margin:0 auto;text-align:center;font-family:var(--serif);font-weight:300;font-size:clamp(38px,5.6vw,92px);line-height:1.02;letter-spacing:-.045em}
+.fillst .w{color:#D9D0C2;transition:color .5s ease}
+.fillst .w.on{color:var(--ink)}
+.fillst em .w.on{color:var(--gold-d)}
+.fillst small{display:block;margin-top:34px;text-align:center;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- home: team (B&W portraits, colour on hover) */
+.team6{padding:clamp(110px,12vw,180px) 0;background:var(--bg)}
+.team6 .th{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(36px,4vw,64px)}
+.team6 .th .r{max-width:380px;color:var(--muted)}
+.team6 .th .r a{display:inline-block;margin-top:14px}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.tm{display:block;text-decoration:none;color:inherit}
+.tm .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--sand);border-radius:2px}
+.tm img{width:100%;height:100%;object-fit:cover;object-position:0% 40%;filter:grayscale(1) contrast(1.06) brightness(1.02);transform:scale(1.42);transform-origin:22% 38%;transition:filter .9s var(--ease),transform 1.4s var(--ease)}
+.tm:hover img,.tm:focus-visible img{filter:none;transform:scale(1.48)}
+.tm .n{position:absolute;left:14px;top:12px;font-size:10.5px;letter-spacing:.2em;color:#fff;mix-blend-mode:difference}
+.tm h3{margin-top:16px;font-family:var(--serif);font-size:clamp(21px,1.7vw,26px);letter-spacing:-.02em;line-height:1.15}
+.tm p{margin-top:4px;font-size:13px;color:var(--muted);line-height:1.45}
+@media (hover:none){.tm img{filter:none}}
+@media (max-width:1100px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- home: V.I.P. concierge card */
+.vip6{padding:clamp(110px,12vw,180px) 0;background:var(--sand)}
+.vip6 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.vcard{position:relative;aspect-ratio:1.586;border-radius:14px;padding:clamp(22px,3vw,40px);color:#F7F0E4;background:radial-gradient(120% 140% at 0% 0%,#4A463F 0%,#262521 55%,#1B1A17 100%);box-shadow:0 50px 90px -40px rgba(38,37,33,.75),inset 0 0 0 1px rgba(205,178,122,.35);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transform:perspective(1200px) rotateX(6deg) rotateY(-10deg);transition:transform 1.2s var(--ease)}
+.vcard:hover{transform:perspective(1200px) rotateX(0) rotateY(0)}
+.vcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(239,227,200,.16) 45%,transparent 60%);transform:translateX(-60%);animation:vshine 6s ease-in-out infinite}
+@keyframes vshine{0%,55%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+.vcard .top{display:flex;justify-content:space-between;align-items:flex-start}
+.vcard .top img{width:clamp(92px,9vw,128px);height:auto}
+.vcard .chip{width:46px;height:34px;border-radius:6px;background:linear-gradient(135deg,#E9D6A6,#B08A3E 60%,#E9D6A6);opacity:.9}
+.vcard .mid b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(46px,5.4vw,84px);letter-spacing:-.04em;line-height:.9;color:#EFE3C8}
+.vcard .mid span{display:block;margin-top:10px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:rgba(247,240,228,.75)}
+.vcard .bot{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(247,240,228,.6)}
+.vlist{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.vlist li{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.vlist b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.6vw,24px);letter-spacing:-.02em}
+.vlist span{font-size:13px;color:var(--muted);text-align:right}
+.vip6 .vnote{margin-top:18px;font-size:12px;color:var(--muted)}
+.vip6 .vcta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.vip6 .wrap{grid-template-columns:1fr}.vcard{transform:none;max-width:520px}}
+
+/* ---------- Doctify */
+.doc6{padding:clamp(90px,10vw,150px) 0;background:#262521;color:#F7F0E4}
+.doc6 .dh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.doc6 .kicker,.doc6 .dh p{color:rgba(247,240,228,.7)}
+.doc6 h2 em{color:#EFE3C8}
+.dbadge{display:inline-flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border:1px solid rgba(247,240,228,.25);border-radius:2px;color:#F7F0E4;text-decoration:none;font-size:13px;transition:background .3s,border-color .3s}
+.dbadge:hover{background:rgba(247,240,228,.08);border-color:rgba(247,240,228,.5)}
+.dbadge .st{color:#E9C46A;letter-spacing:2px;font-size:14px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dgrid figure{margin:0;background:rgba(255,255,255,.03);border:1px solid rgba(247,240,228,.14);border-radius:2px;padding:18px}
+.dgrid figcaption{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,240,228,.65);margin-bottom:12px}
+.dgrid iframe{width:100%;height:600px;border:0}
+@media (max-width:820px){.dgrid{grid-template-columns:1fr}}
+
+/* ---------- booking form */
+.book6{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,90px);align-items:start}
+.bform{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;padding:clamp(22px,3vw,44px);background:#fff;border:1px solid var(--line);border-radius:2px}
+.bform .full{grid-column:1/-1}
+.bform label{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.bform input,.bform select,.bform textarea{width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);font:inherit;font-size:15px;color:var(--ink);transition:border-color .3s,background .3s}
+.bform textarea{height:auto;min-height:110px;padding:12px 14px;resize:vertical}
+.bform input:focus,.bform select:focus,.bform textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.bform .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0}
+.bform .chk input{width:18px;height:18px;flex:none;margin-top:2px}
+.bform .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.bform .acts small{font-size:12px;color:var(--muted)}
+.bform .err{display:none;color:#9B2C2C;font-size:13px}
+.bform.bad .err{display:block}
+.binfo h3{font-family:var(--serif);font-size:clamp(24px,2vw,30px);letter-spacing:-.02em}
+.binfo ul{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.binfo li{padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.binfo li small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.binfo a{color:var(--ink)}
+@media (max-width:900px){.book6{grid-template-columns:1fr}}
+@media (max-width:540px){.bform{grid-template-columns:1fr}}
+
+/* ---------- phones: footer photo keeps its original look (photo behind the text), but without the extra zoom */
+@media (max-width:820px){
+  #book.cta{min-height:auto!important}
+  #book.cta .bg{inset:0!important;transform:none!important}
+  #book.cta .bg img{object-position:42% 30%!important}
+  #book.cta > .in{padding:72px var(--pad)!important}
+}
+/* text and buttons on dark photo heroes */
+.phero.img-hero .intro strong,.phero.img-hero .intro a{color:#fff}
+.phero.img-hero .btn-gold{background:#F8F5EF;color:#262521}
+.phero.img-hero .btn-gold:hover{color:#fff}
+/* phones: 16 px form text so iPhone Safari doesn't zoom in when typing */
+@media (max-width:820px){input,select,textarea{font-size:16px!important}}
+/* iPhone Safari: date box keeps its own width and sticks out of the form; make it fit like the other fields */
+.bform > div{min-width:0}
+.bform input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;line-height:50px;text-align:left}
+.bform input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+.bform input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
